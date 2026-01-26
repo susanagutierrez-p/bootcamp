@@ -1,0 +1,193 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNjgje2iNyH3YWYTpORo+NV",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/susanagutierrez-p/bootcamp/blob/main/Proyecto-contactos-python\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Sistema de Gestión de Contactos\n",
+        "**Autor:** Susana Gutiérrez\n",
+        "**Curso:** Fundamentos de Ciencia de Datos - Módulo 2\n",
+        "\n",
+        "## Descripción del Proyecto\n",
+        "Este sistema permite gestionar una agenda de contactos aplicando los conceptos de Programación Orientada a Objetos (POO) y estructuras de datos en Python.\n",
+        "\n",
+        "## Estructura del Código\n",
+        "1. **Clase Contacto:** Define el modelo de datos (Nombre, teléfono, email, dirección). Utiliza el método `__init__` para inicializar atributos y `__str__` para mostrar la información de forma legible.\n",
+        "2. **Clase Agenda:** Actúa como el controlador. Utiliza una **Lista** (`[]`) para almacenar los objetos Contacto en memoria. Incluye métodos para agregar, buscar, eliminar y listar.\n",
+        "3. **Interfaz:** Un menú interactivo basado en un bucle `while` que permite al usuario seleccionar opciones.\n",
+        "\n",
+        "## Cómo ejecutar\n",
+        "Ejecute la celda de código inferior y siga las instrucciones del menú en pantalla."
+      ],
+      "metadata": {
+        "id": "tMDwAnHlNhGg"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# --- CLASE 1: EL MODELO DE DATOS ---\n",
+        "class Contacto:\n",
+        "    def __init__(self, nombre, telefono, email, direccion):\n",
+        "        self.nombre = nombre\n",
+        "        self.telefono = telefono\n",
+        "        self.email = email\n",
+        "        self.direccion = direccion\n",
+        "\n",
+        "    def __str__(self):\n",
+        "        return f\"👤 {self.nombre} | 📞 {self.telefono} | 📧 {self.email} | 🏠 {self.direccion}\""
+      ],
+      "metadata": {
+        "id": "1bPz_VklOkm_"
+      },
+      "execution_count": 2,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# --- CLASE 2: EL GESTOR (LÓGICA) ---\n",
+        "class Agenda:\n",
+        "    def __init__(self):\n",
+        "        self.lista_contactos = []\n",
+        "\n",
+        "    def agregar(self, nombre, telefono, email, direccion):\n",
+        "        nuevo = Contacto(nombre, telefono, email, direccion)\n",
+        "        self.lista_contactos.append(nuevo)\n",
+        "        print(\"✅ Contacto guardado exitosamente.\")\n",
+        "\n",
+        "    def mostrar_todos(self):\n",
+        "        if not self.lista_contactos:\n",
+        "            print(\"📭 La agenda está vacía.\")\n",
+        "        else:\n",
+        "            print(\"\\n--- MIS CONTACTOS ---\")\n",
+        "            for contacto in self.lista_contactos:\n",
+        "                print(contacto)\n",
+        "            print(\"---------------------\")\n",
+        "\n",
+        "    def buscar(self, nombre_a_buscar):\n",
+        "        encontrado = False\n",
+        "        for contacto in self.lista_contactos:\n",
+        "            if nombre_a_buscar.lower() in contacto.nombre.lower():\n",
+        "                print(\"\\n🔍 Encontrado:\")\n",
+        "                print(contacto)\n",
+        "                encontrado = True\n",
+        "        if not encontrado:\n",
+        "            print(\"❌ No se encontró ese nombre.\")\n",
+        "\n",
+        "    def eliminar(self, telefono):\n",
+        "        for contacto in self.lista_contactos:\n",
+        "            if contacto.telefono == telefono:\n",
+        "                self.lista_contactos.remove(contacto)\n",
+        "                print(f\"🗑️ Contacto {contacto.nombre} eliminado.\")\n",
+        "                return\n",
+        "        print(\"❌ No encontré ese número de teléfono.\")"
+      ],
+      "metadata": {
+        "id": "HjWqA81aOvzb"
+      },
+      "execution_count": 3,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# --- INTERFAZ DE USUARIO ---\n",
+        "def iniciar_programa():\n",
+        "    mi_agenda = Agenda()\n",
+        "\n",
+        "    # Datos de prueba para que no empiece vacío\n",
+        "    mi_agenda.agregar(\"Ana Perez\", \"912345678\", \"ana@mail.com\", \"Calle 1\")\n",
+        "\n",
+        "    while True:\n",
+        "        print(\"\\n=== GESTIÓN DE CONTACTOS ===\")\n",
+        "        print(\"1. Agregar contacto\")\n",
+        "        print(\"2. Mostrar todos\")\n",
+        "        print(\"3. Buscar por nombre\")\n",
+        "        print(\"4. Eliminar por teléfono\")\n",
+        "        print(\"5. Salir\")\n",
+        "\n",
+        "        opcion = input(\"Elige una opción: \")\n",
+        "\n",
+        "        if opcion == \"1\":\n",
+        "            mi_agenda.agregar(\n",
+        "                input(\"Nombre: \"), input(\"Teléfono: \"),\n",
+        "                input(\"Email: \"), input(\"Dirección: \")\n",
+        "            )\n",
+        "        elif opcion == \"2\":\n",
+        "            mi_agenda.mostrar_todos()\n",
+        "        elif opcion == \"3\":\n",
+        "            mi_agenda.buscar(input(\"Nombre a buscar: \"))\n",
+        "        elif opcion == \"4\":\n",
+        "            mi_agenda.eliminar(input(\"Teléfono a eliminar: \"))\n",
+        "        elif opcion == \"5\":\n",
+        "            print(\"¡Hasta luego!\")\n",
+        "            break\n",
+        "        else:\n",
+        "            print(\"Opción no válida.\")"
+      ],
+      "metadata": {
+        "id": "r_sNUN9hO1EQ"
+      },
+      "execution_count": 4,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Ejecutar\n",
+        "if __name__ == \"__main__\":\n",
+        "    iniciar_programa()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Yh3hw1t_OdCQ",
+        "outputId": "77a30531-74ee-46dd-8cb1-d0347c2242f0"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "✅ Contacto guardado exitosamente.\n",
+            "\n",
+            "=== GESTIÓN DE CONTACTOS ===\n",
+            "1. Agregar contacto\n",
+            "2. Mostrar todos\n",
+            "3. Buscar por nombre\n",
+            "4. Eliminar por teléfono\n",
+            "5. Salir\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
